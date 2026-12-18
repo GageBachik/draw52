@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff9f0">
+<meta name="description" content="One deck, 52 weeks, 52 projects. Every week I draw a card, give a new project its working name and launch it in seven days. Explore the deck and read the build stories.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Draw 52 — One deck. 52 weeks. 52 projects.">
+<meta property="og:image" content="https://draw52.com/assets/social.png">
+<meta property="og:description" content="Every project starts with a playing card. Follow a year of weekly launches.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Draw 52 — One deck. 52 weeks. 52 projects.</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="fan" viewBox="0 0 32 30"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect width="14" height="20" x="12" y="5" rx="2" transform="rotate(14 19 15)"/><path d="M12 3 8 3Q6 3 6 5v17l3 1M4 8 1 9l4 16 13 3"/></g><path d="m16 14 4-4 2.5 5-4 4z" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="spark" viewBox="0 0 88 100"><path d="M44 0C48 36 52 42 88 50 52 58 48 64 44 100 40 64 36 58 0 50 36 42 40 36 44 0Z" fill="currentColor"/></symbol>
+    <symbol id="sS" viewBox="0 0 100 110"><path fill="currentColor" d="M50 3C40 21 5 42 5 64C5 88 31 94 45 76C44 87 42 94 32 103H68C59 94 56 87 55 76C69 94 95 88 95 64C95 42 60 21 50 3Z"/></symbol>
+    <symbol id="sH" viewBox="0 0 100 110"><path fill="currentColor" d="M50 102C42 90 2 58 2 33C2 3 36-2 50 21C64-2 98 3 98 33C98 58 58 90 50 102Z"/></symbol>
+    <symbol id="sC" viewBox="0 0 100 110"><path fill="currentColor" d="M44 73C28 99 0 88 0 64C0 46 16 36 30 43C15 20 32 3 50 3C68 3 85 20 70 43C84 36 100 46 100 64C100 88 72 99 56 73Q56 87 68 101H32Q44 87 44 73Z"/></symbol>
+    <symbol id="sD" viewBox="0 0 100 110"><path fill="currentColor" d="M50 2 89 55 50 108 11 55Z"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="wrap mast"><a class="home" href="./" aria-label="Draw 52 home"><img width="171" height="52" src="assets/logo.svg" alt="Draw 52"></a>
+<nav id="nav" aria-label="Main"><a href="#projects">Projects</a><a href="#deck">The deck</a><a href="#rules">How it works</a></nav>
+<button class="pill reel" data-reel><svg><use href="#play"/></svg>Watch reel</button>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><span></span><span></span></button>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="pitch">
+ <div class="lead">
+  <h1 id="pitch">One deck.<br>52 weeks.<br><em>52 projects.</em></h1>
+  <p>Every week I draw a card. It gives my next project a working name. Then I have seven days to build it and launch it.</p>
+  <div class="hero-actions"><button class="action" data-draw><svg><use href="#fan"/></svg>Draw a card</button><a href="#projects" class="uline">View projects</a></div>
+ </div>
+ <button class="hand" data-draw aria-label="Draw a card from the sample deck">
+    <img src="assets/screen.png" class="screen" alt="">
+    <span class="playing left"><img src="assets/left.svg" alt=""></span>
+    <span class="playing right"><img src="assets/right.svg" alt=""></span>
+    <span class="playing maincard"><img src="assets/back.svg" alt="Draw 52"></span>
+    <svg class="glint g1"><use href="#spark"/></svg>
+    <svg class="glint g2"><use href="#spark"/></svg>
+    <svg class="glint g3"><use href="#spark"/></svg>
+    <svg class="glint g4"><use href="#spark"/></svg>
+    <svg class="ticks" viewBox="0 0 92 90"><path d="M70 9 43 46 59 1ZM16 7l2 35L4 11ZM86 51 51 63 90 40Z" fill="currentColor"/></svg>
+    <svg class="ticks bottom" viewBox="0 0 92 90"><path d="M70 9 43 46 59 1ZM16 7l2 35L4 11ZM86 51 51 63 90 40Z" fill="currentColor"/></svg>
+ </button>
+</section>
+<section id="projects" class="projects">
+ <div class="wrap">
+   <div class="section-title"><h2>Projects<span>.</span></h2><div class="status"><span id="count">00 / 52</span> launched</div></div>
+   <div class="track" aria-hidden="true"></div>
+   <div id="portfolio"></div>
+   <div id="prelaunch">
+    <div><span class="label">Before the first draw</span><h3>The deck is still full.</h3>
+    <p>Each launch gets a spot here with its original card, a link to the finished project and a story about making it.</p>
+    <a class="uline" href="#deck">Explore all 52 cards</a></div>
+    <button class="film" data-reel aria-label="Play the 26 second Draw 52 showreel"><img class="film-logo" alt="" src="assets/draw52_reverse.svg"><span class="film-time">00:26</span><span class="film-play"><svg><use href="#play"/></svg></span></button>
+   </div>
+ </div>
+</section>
+<section id="deck" class="wrap deck">
+ <div class="section-title"><h2>The deck<span>.</span></h2>
+ <div class="suits" role="group" aria-label="Filter by suit"><button aria-pressed="true" data-suit="all">All</button><button aria-pressed="false" data-suit="S" aria-label="Spades"><svg><use href="#sS"/></svg></button><button aria-pressed="false" data-suit="H" aria-label="Hearts"><svg><use href="#sH"/></svg></button><button aria-pressed="false" data-suit="C" aria-label="Clubs"><svg><use href="#sC"/></svg></button><button aria-pressed="false" data-suit="D" aria-label="Diamonds"><svg><use href="#sD"/></svg></button></div>
+ </div>
+ <p class="deck-sub">Pick any card to see its working name and project status.</p>
+ <div class="cards" id="grid"></div>
+ <div class="legend"><span>In the deck</span><span>Building</span><span>Launched</span></div>
+</section>
+<section id="rules">
+ <div class="wrap">
+ <h2>How it works<span>.</span></h2>
+ <div class="rules">
+ <article><svg><use href="#sS"/></svg><h3>Draw.</h3><p>I pull a card from a shuffled deck and leave it out. The Two of Hearts gives me a working name, <i>Two Hearts</i>. The idea is up to me.</p></article>
+ <article><svg><use href="#sH"/></svg><h3>Build.</h3><p>Seven days to make something. It could be an iPhone app, a game, a trading tool or a bag of fitness gummies.</p></article>
+ <article><svg><use href="#sC"/></svg><h3>Launch.</h3><p>I share the finished project and write about what happened. Even if the name changes, the card stays with it. Then I draw again.</p></article>
+ </div>
+ </div>
+</section>
+</main>
+<article hidden id="story" class="wrap"></article>
+<footer class="wrap"><a class="home" href="./"><img width="171" height="52" src="assets/logo.svg" alt="Draw 52 home"></a><span class="label">Draw. Build. Launch.</span><a href="#top" class="uline">Back to top</a></footer>
+<dialog id="card-panel" aria-label="Playing card">
+ <button class="x" data-close aria-label="Close card"><svg><use href="#close"/></svg></button>
+ <div class="draw-art"></div><div class="card-copy" aria-live="polite"></div>
+</dialog>
+<dialog id="movie" aria-label="Draw 52 showreel">
+ <button class="x" data-close aria-label="Close video"><svg><use href="#close"/></svg></button>
+ <video src="assets/draw52.mp4" controls playsinline preload="none" aria-label="Draw 52 motion reel"></video>
+ <p>Draw 52 showreel · Two Hearts is an example draw.</p>
+</dialog>
+<noscript>Please turn on JavaScript to explore the deck and read project stories.</noscript>
+</body>
+</html>
