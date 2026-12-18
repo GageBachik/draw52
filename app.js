@@ -112,7 +112,7 @@ function renderStory(code) {
   story.hidden=false; $('#main').hidden=true;
   const back=link('./#projects','uline','All projects');
   story.replaceChildren(back);
-  for (const a of $$('nav a')) a.setAttribute('href','./'+a.hash);
+  for (const a of $$('nav a, .skip')) a.setAttribute('href','./'+a.hash);
   if(!item) {
     story.append(el('p','meta','Draw 52'),el('h1','','Still in the deck.'),el('p','summary','This project hasn’t been published yet.'));
     return;
@@ -198,18 +198,31 @@ async function readJSON(url) {
 async function start() {
   const chosen=new URLSearchParams(location.search).get('project')?.toUpperCase();
   if(chosen){$('#main').hidden=true; $('#story').hidden=false;$('#story').append(el('p','meta','Opening project…'));}
-  indexProjects();
+  // Keep the previous visit's archive visible while checking for a new launch.
   const remote='https://raw.githubusercontent.com/GageBachik/draw52/main/projects.json';
   const key='draw52-public-v1';
+  let previous;
+  try { previous=JSON.parse(localStorage.getItem(key)); } catch {}
+  if (Array.isArray(previous)) {
+    addRecords(previous);
+    indexProjects();
+  } else {
+    $('#prelaunch').hidden=true;
+    $('#portfolio').append(el('p','label','Opening the deck…'));
+    $('#count').textContent='— / 52';
+    renderGrid();
+  }
   let records;
   try {
     records=await readJSON(remote);
     try {localStorage.setItem(key,JSON.stringify(records));} catch {}
   } catch {
-    try {records=JSON.parse(localStorage.getItem(key));} catch {}
+    records=previous;
     if (!Array.isArray(records)) records=await readJSON('projects.json').catch(()=>[]);
   }
-  addRecords(records);indexProjects();
+  book.clear();
+  addRecords(records);
+  if(!Array.isArray(previous) || JSON.stringify(previous)!==JSON.stringify(records)) indexProjects();
   if(chosen) renderStory(chosen);
 }
 start();
